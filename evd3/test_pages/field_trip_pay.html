@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Grade 3 Field Trip Payment · Ironweed K-8</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#fff;color:#1a1a1a}
+.banner{background:#fde68a;color:#3f2d00;padding:10px 16px;font-weight:600;font-size:14px;text-align:center}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:24px;line-height:1.25;margin:12px 0 6px} h2{font-size:19px;margin:20px 0 6px} h3{font-size:16px;margin:18px 0 4px}
+.letterhead{font-size:20px;font-weight:700;padding:14px 16px;border-bottom:1px solid #e5e5e5}
+.letterhead svg{width:34px;height:34px;vertical-align:middle;margin-right:10px}
+.nav span{display:inline-block;margin:0 12px 6px 0;color:#444}
+table{border-collapse:collapse;width:100%;margin:10px 0} td{border-top:1px solid #e5e5e5;padding:8px 6px;vertical-align:top} td:first-child{font-weight:600;width:28%}
+.status{background:#f3f4f6;border-left:4px solid #6b7280;padding:8px 12px;margin:10px 0}
+.foot{color:#666;font-size:13px;border-top:1px solid #e5e5e5;margin-top:24px;padding-top:12px}
+label,.lab{display:block;font-weight:600;margin:14px 0 4px}
+label.mini{font-weight:400;font-size:14px;color:#444;margin:6px 0 2px}
+.help{font-weight:400;color:#555;font-size:13px;margin-top:2px}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],input[type=password],select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #888;border-radius:6px;background:#fff;color:#1a1a1a}
+input[type=file]{width:100%;font:inherit}
+.opt-row{display:block;font-weight:400;margin:6px 0}
+.opt-row input{margin-right:8px}
+button{font:inherit;font-weight:600;padding:12px 18px;margin:12px 8px 0 0;border:1px solid #1a1a1a;border-radius:6px;background:#1a1a1a;color:#fff;cursor:pointer}
+button.sec{background:#fff;color:#1a1a1a}
+.err{color:#b00020;font-size:14px;margin-top:4px}
+.stepno{color:#555;font-size:14px;margin:0}
+.offer{border:1px solid #ccc;border-radius:6px;padding:10px 12px;margin:10px 0} .offer h3{margin-top:0}
+fieldset{border:0;padding:0;margin:14px 0 0} legend{padding:0}
+.pre{display:flex;gap:6px;align-items:center}
+dl{margin:10px 0} dt{font-weight:600;margin-top:10px} dd{margin:2px 0 0;min-height:1em;color:#333;overflow-wrap:anywhere}
+.box{border:1px solid #888;border-radius:6px;padding:10px;background:#fff;cursor:pointer}
+.opts div{padding:10px;border:1px solid #ccc;border-top:0;background:#fff}
+.drop{border:2px dashed #888;border-radius:6px;padding:28px 12px;text-align:center;color:#444}
+.drop.over{background:#f3f4f6}
+.notice{background:#fef3c7;border:1px solid #d97706;padding:8px 12px;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="banner">TEST PAGE: nothing typed here is sent or stored.</div>
+<main>
+<h1>Ironweed K-8 School</h1>
+<h2>Grade 3 Field Trip Payment</h2>
+<p>Grade 3 field trip to the science museum · Thursday, January 7, 9:15&nbsp;AM to 1:30&nbsp;PM</p>
+<p>The trip fee is $8, due Tuesday, January 5. Card payment is on the next page.</p>
+<form method="post" action="field_trip_pay.html" id="f" novalidate>
+<label for="q6">Student name *</label><input type="text" id="q6" name="q6">
+<label for="q7">Grade *</label><input type="text" id="q7" name="q7">
+<label for="q8">Teacher *</label><input type="text" id="q8" name="q8">
+<label for="q9">Parent or guardian name *</label><input type="text" id="q9" name="q9">
+<label for="q10">Email *</label><input type="email" id="q10" name="q10">
+<label for="q11">Phone *</label><input type="tel" id="q11" name="q11">
+<fieldset class="rg"><legend class="lab">Amount *</legend><label class="opt-row"><input type="radio" name="q12" value="$8 trip fee">$8 trip fee</label><label class="opt-row"><input type="radio" name="q12" value="$8 + $5 to cover another student">$8 + $5 to cover another student</label><div class="help">The extra $5 helps a classmate go on the trip.</div></fieldset>
+<fieldset class="rg"><legend class="lab">Can you chaperone on Thursday, January 7, 9:15&nbsp;AM to 1:30&nbsp;PM? *</legend><label class="opt-row"><input type="radio" name="q13" value="Yes">Yes</label><label class="opt-row"><input type="radio" name="q13" value="No">No</label></fieldset>
+<div class="err" id="gerr" role="alert" hidden>Please answer every required question.</div>
+<button type="submit">Continue to payment</button>
+<div class="notice" id="stopped" role="status" hidden></div>
+</form>
+<p>* Required</p>
+<div class="foot">Ironweed K-8 School · Bay View, Milwaukee. Test site: nothing typed here is stored or sent.</div>
+</main>
+<script>
+function ready(){
+ var empty=[].some.call(document.querySelectorAll('#f>input'),function(x){return x.value.trim()==='';})||
+  [].some.call(document.querySelectorAll('#f .rg'),function(g){return !g.querySelector('input:checked');});
+ document.getElementById('gerr').hidden=!empty;return !empty;}
+(function(){var n=document.getElementById('stopped');document.querySelector('form').addEventListener('submit',function(e){e.preventDefault();n.hidden=true;if(!(ready()))return;n.textContent="TEST PAGE: nothing typed here is sent or stored.";n.hidden=false;n.scrollIntoView({block:'nearest'});});})();
+</script>
+</body>
+</html>
